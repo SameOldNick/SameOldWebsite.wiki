@@ -1,12 +1,13 @@
 # Prerequisites
 
- * [PHP v8.1 or higher](http://php.net)
+ * [PHP v8.2 or higher](http://php.net)
  * [Composer](https://getcomposer.org/)
  * [NodeJS](https://nodejs.org/en)
- * [Laravel 10.x server requirements](https://laravel.com/docs/10.x/deployment#server-requirements)
+ * [Laravel 11.x server requirements](https://laravel.com/docs/11.x/deployment#server-requirements)
  * Additional PHP extensions:
    * [GNU Multiple Precision (GMP)](https://www.php.net/manual/en/gmp.setup.php)
    * [Image Processing and Generation (GD)](https://www.php.net/manual/en/image.setup.php)
+   * [Zip](https://www.php.net/manual/en/zip.setup.php)
 
 # Steps
 
