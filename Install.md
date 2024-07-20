@@ -1,6 +1,4 @@
-# Installation Instructions
-
-## Prerequisites
+# Prerequisites
 
  * [PHP v8.1 or higher](http://php.net)
  * [Composer](https://getcomposer.org/)
@@ -10,7 +8,7 @@
    * [GNU Multiple Precision (GMP)](https://www.php.net/manual/en/gmp.setup.php)
    * [Image Processing and Generation (GD)](https://www.php.net/manual/en/image.setup.php)
 
-## Steps
+# Steps
 
 1. Navigate to the root directory of your Laravel project:
    ```bash
@@ -84,7 +82,7 @@ php artisan serve
 
 13. Open the web app in your web browser.
 
-## Additional
+# Additional
 
 If the initial seeder was used, the default username / password is `admin@sameoldnick.com` / `secret`.
 
