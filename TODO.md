@@ -1,6 +1,4 @@
-# TODO
-
-## Features
+# Features
  * Main:
    * Cookie Alert
    * List supported markdown for comments
@@ -25,10 +23,10 @@
 * ~~Privacy policy~~
 * Migrate from WordPress
 
-## Functionality
+# Functionality
  * Organize App/Traits folder
  * Backend testing
  * Frontend testing
 
-### Admin Panel
+## Admin Panel
  * Move API call functions to seperate files
