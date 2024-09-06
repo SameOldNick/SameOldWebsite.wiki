@@ -16,7 +16,7 @@
    * File manager
    * Block comment senders
    * Auto-save blog posts
-   * Generate backups
+   * ~~Generate backups~~
 
 * ~~Custom error pages (404, etc.)~~
 * ~~Terms and conditions~~
@@ -29,4 +29,4 @@
  * Frontend testing
 
 ## Admin Panel
- * Move API call functions to seperate files
+ * Move API call functions to separate files
