@@ -27,6 +27,7 @@
  * Organize App/Traits folder
  * Backend testing
  * Frontend testing
+ * Cache menus
 
 ## Admin Panel
  * Move API call functions to separate files
