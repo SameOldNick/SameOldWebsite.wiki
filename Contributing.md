@@ -46,21 +46,3 @@ Be cautious not to push sensitive information, such as passwords, API keys, or c
 ## 10. Monitor Continuous Integration (CI) Status
 
 Ensure that any automated tests or CI pipelines associated with the repository pass successfully before pushing changes. Fix failing tests or build failures promptly.
-
-# Frequently Asked Questions
-
-## Why aren't NodeJS packages detected in VS Code after installing them with Yarn 2?
-
-Yarn 2 has adopted Plug n Play (PnP) as its package installation strategy. Consequently, packages are no longer stored in the `node_modules` directory. IDEs like VS Code need explicit instructions on where to locate these packages. To inform VS Code about the package locations, execute the following command:
-
-```
-yarn dlx @yarnpkg/sdks vscode
-```
-
-This command can also be utilized for other IDEs:
-
-```
-yarn dlx @yarnpkg/sdks -h
-```
-
-[Source](https://stackoverflow.com/questions/65328123/how-to-configure-vscode-to-run-yarn-2-with-pnp-powered-typescript)
