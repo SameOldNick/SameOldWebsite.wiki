@@ -34,3 +34,25 @@ After checking the configuration is correct and the queue worker is running, job
 
 As mentioned in the [Laravel documentation](https://laravel.com/docs/11.x/queues#maintenance-mode-queues), jobs won't be run if the app is in maintenance mode. To allow jobs to run when in maintenance mode, the ``--force`` option needs to be passed to the ``queue:work`` command. 
 
+# NodeJS Packages Not Detected
+
+## Problem
+
+NodeJS packages are not being detected in VS Code after installing them with Yarn 2.
+
+## Solution
+
+Yarn 2 has adopted Plug n Play (PnP) as its package installation strategy. Consequently, packages are no longer stored in the `node_modules` directory. IDEs like VS Code need explicit instructions on where to locate these packages. To inform VS Code about the package locations, execute the following command:
+
+```
+yarn dlx @yarnpkg/sdks vscode
+```
+
+This command can also be utilized for other IDEs:
+
+```
+yarn dlx @yarnpkg/sdks -h
+```
+
+[Source](https://stackoverflow.com/questions/65328123/how-to-configure-vscode-to-run-yarn-2-with-pnp-powered-typescript)
+
