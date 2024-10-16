@@ -54,13 +54,13 @@ The following packages are used for the frontend, managed via Node Package Manag
 - [**React-Icons**](https://react-icons.github.io/react-icons/): A library for including popular icons as React components.
 - [**SweetAlert2**](https://sweetalert2.github.io/): A beautiful, responsive, customizable replacement for JavaScript's popup boxes.
 - [**Dropzone**](https://react-dropzone.js.org/): A library for drag-and-drop file uploads.
-- [**Bytemd**](https://bytemd.github.io/): A lightweight Markdown editor for React.
+- [**Bytemd**](https://github.com/pd4d10/bytemd): A lightweight Markdown editor for React.
 - [**CSS.gg**](https://css.gg/): A collection of CSS icons for easy use.
-- [**React-Tag-Autocomplete**](https://github.com/autoComplete/react-tag-autocomplete): A simple tag autocomplete component for React.
+- [**React-Tag-Autocomplete**](https://www.npmjs.com/package/react-tag-autocomplete): A simple tag autocomplete component for React.
 - [**Vite**](https://vitejs.dev/): A fast build tool and development server that provides an optimized experience for modern web development.
 
 ## Other Libraries and Tools
-- **[Google Analytics](https://developers.google.com/analytics/devguides/collection/analyticsjs)** – Used to pull analytics data into the admin panel.
+- **[Google Analytics](https://developers.google.com/analytics)** – Used to pull analytics data into the admin panel.
 - **[FakerPHP](https://fakerphp.github.io/)** – For generating fake data for testing purposes.
 - **[PHPUnit](https://phpunit.de/)** – Testing framework used to ensure the quality of the application.
 - **[FontAwesome](https://fontawesome.com/)** – Icons used throughout the application for UI enhancements.
