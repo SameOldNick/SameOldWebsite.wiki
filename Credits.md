@@ -1,7 +1,8 @@
 **Same Old Website** wouldn’t be possible without the support of these amazing open-source packages, libraries, and tools. A big thanks to the developers behind them!
 
-## Backend (Laravel / PHP)
-## Composer Packages
+## Backend
+
+The following packages are used for the backend, managed via Composer:
 
 ### Main Packages (Required)
 - **[laravel/framework](https://laravel.com/)** – The Laravel PHP framework that powers the backend of this project.
@@ -40,8 +41,7 @@
 
 ---
 
-
-## Frontend (React / TypeScript)
+## Frontend
 
 The following packages are used for the frontend, managed via Node Package Manager (NPM):
 
