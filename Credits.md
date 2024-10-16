@@ -8,7 +8,7 @@ The following packages are used for the backend, managed via Composer:
 - **[laravel/framework](https://laravel.com/)** – The Laravel PHP framework that powers the backend of this project.
 - **[biscolab/laravel-recaptcha](https://github.com/biscolab/laravel-recaptcha)** – A Laravel package for Google reCAPTCHA validation.
 - **[blade-ui-kit/blade-icons](https://github.com/blade-ui-kit/blade-icons)** – A package for using SVG icons in Blade templates.
-- **[google/analytics-data](https://github.com/googleapis/google-cloud-php-analytics-data)** – Google Analytics API for retrieving data.
+- **[google/analytics-data](https://packagist.org/packages/google/analytics-data)** – Google Analytics API for retrieving data.
 - **[guzzlehttp/guzzle](https://github.com/guzzle/guzzle)** – A PHP HTTP client for sending requests.
 - **[ifsnop/mysqldump-php](https://github.com/ifsnop/mysqldump-php)** – PHP version of mysqldump.
 - **[landrok/language-detector](https://github.com/landrok/language-detector)** – Detect the language of a string using PHP.
@@ -25,11 +25,11 @@ The following packages are used for the backend, managed via Composer:
 - **[spatie/laravel-googletagmanager](https://github.com/spatie/laravel-googletagmanager)** – Easily add Google Tag Manager to Laravel applications.
 - **[spatie/url](https://github.com/spatie/url)** – A class to parse and manipulate URLs.
 - **[spomky-labs/otphp](https://github.com/spomky-labs/otphp)** – One Time Password (OTP) generator for PHP.
-- **[starkbank/ecdsa](https://github.com/starkbank/ecdsa)** – A PHP library for ECDSA signatures.
+- **[starkbank/ecdsa](https://github.com/starkbank/ecdsa-php)** – A PHP library for ECDSA signatures.
 - **[thecodingmachine/safe](https://github.com/thecodingmachine/safe)** – Wrap PHP functions to handle exceptions instead of errors.
 
 ### Development Packages (Required for Development)
-- **[davidbadura/faker-markdown-generator](https://github.com/davidbadura/faker-markdown-generator)** – A Faker extension for generating fake Markdown content.
+- **[davidbadura/faker-markdown-generator](https://github.com/DavidBadura/FakerMarkdownGenerator)** – A Faker extension for generating fake Markdown content.
 - **[larastan/larastan](https://github.com/nunomaduro/larastan)** – Adds static analysis for Laravel projects.
 - **[laravel/dusk](https://github.com/laravel/dusk)** – Browser testing and automation for Laravel.
 - **[laravel/pint](https://github.com/laravel/pint)** – A PHP code style fixer for Laravel projects.
