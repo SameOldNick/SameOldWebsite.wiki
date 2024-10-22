@@ -6,7 +6,7 @@ The command ``yarn build`` ends before any assets are produced. You may also get
 
 ## Solution
 
-This is commonly because of insufficient memory space for NodeJS. To fix this, increase the memory limit for NodeJS by appending a command option to the ``NODE_OPTIONS`` environment variable.
+This is commonly because of insufficient memory space for NodeJS. To fix this, try changing the memory limit for NodeJS by appending a command option to the ``NODE_OPTIONS`` environment variable. 
 
 ### Linux:
 ```bash
@@ -18,7 +18,7 @@ export NODE_OPTIONS="--max-old-space-size=8192"
 Set NODE_OPTIONS="--max-old-space-size=8192"
 ```
 
-If the above does not fix the problem, try reducing the value further (4096, 2048, etc.)
+The value should be set to 512MB less than your RAM size. For example, if you have 2GB RAM then the value should be ``1536`` (2048MB - 512MB). If that does not fix the problem, try reducing the value further (1024, 512, etc.). If that still does not fix it, you need to download more RAM.
 
 [Source](https://stackoverflow.com/a/59572966/533242)
 
