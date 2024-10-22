@@ -89,6 +89,43 @@ Edit the ``.env`` file to configure your environment variables:
 vi .env
 ```
 
+The ``.env`` file will need to be configured with the database credentials:
+
+```bash
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=sameoldwebsite
+DB_USERNAME=sameoldwebsite
+DB_PASSWORD=secret
+```
+
+### Storage 
+
+A symbolic link between the ``public/storage`` directory and the ``storage/app/public`` directory allows public access to stored files. 
+
+To create this symlink, use the following command:
+
+```bash
+php artisan storage:link
+```
+
+### Permissions
+
+Ensure the app can write to directories like ``storage`` and ``bootstrap/cache``:
+
+```bash
+sudo chmod +x set_permissions.sh
+# Change nginx to apache if using Apache
+sudo ./set_permissions.sh nginx nginx
+```
+
+For security reasons, it's generally good practice to restrict access to the .env file, as it contains sensitive information:
+
+```bash
+chmod 600 .env
+```
+
 ## 2. Run Laravel Setup
 
 Run the Laravel setup command, which will call all ``setup:`` commands sequentially:
