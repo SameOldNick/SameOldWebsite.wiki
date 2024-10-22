@@ -219,6 +219,38 @@ Follow the [Laravel Queues Documentation](https://laravel.com/docs/11.x/queues#r
 
 Set up the scheduler as outlined in the [Laravel Scheduling Documentation](https://laravel.com/docs/11.x/scheduling#running-the-scheduler).
 
+## 6. Optimization (optional)
+
+There's various ways to optimize Same Old Website for increased performance and responsiveness.
+
+### Optimize Laravel
+
+You can cache files that are commonly accessed by Laravel:
+
+```bash
+php artisan optimize
+```
+
+### Optimize Composer Autoloading
+
+Use the following command to optimize Composer's autoloader. This can improve the speed of class loading:
+
+```bash
+composer dump-autoload --optimize
+```
+
+### Use Opcache
+
+Enable the PHP Opcache extension on your server. Opcache stores precompiled script bytecode in memory, speeding up PHP execution. You can check and enable it in your ``php.ini``:
+
+```ini
+opcache.enable=1
+opcache.memory_consumption=128
+opcache.interned_strings_buffer=8
+opcache.max_accelerated_files=10000
+opcache.revalidate_freq=0
+```
+
 ## Troubleshooting
 
 The [Troubleshooting documentation](./Troubleshooting) has some tips on fixing some issues you might encounter.
