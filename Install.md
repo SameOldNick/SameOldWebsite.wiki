@@ -1,36 +1,81 @@
-# Prerequisites
+This guide covers the setup of the SameOldWebsite web application, including server configuration and Laravel-specific configurations like Reverb (WebSocket Server). Follow these steps carefully and in order to ensure a smooth installation.
 
- * [PHP v8.2 or higher](http://php.net)
- * [Composer](https://getcomposer.org/)
- * [NodeJS](https://nodejs.org/en)
- * [Laravel 11.x server requirements](https://laravel.com/docs/11.x/deployment#server-requirements)
- * Additional PHP extensions:
-   * [GNU Multiple Precision (GMP)](https://www.php.net/manual/en/gmp.setup.php)
-   * [Image Processing and Generation (GD)](https://www.php.net/manual/en/image.setup.php)
-   * [Zip](https://www.php.net/manual/en/zip.setup.php)
+**Note**: The steps might vary based on your hosting environment. Be sure to adjust accordingly if you're using a different setup (e.g., Apache instead of Nginx, SQLite instead of MariaDB).
 
-# Steps
+---
 
-1. Navigate to the root directory of your Laravel project:
-   ```bash
-   cd /path/to/sameoldwebsite
-   ```
+## Prerequisites
 
-2. Install all required PHP dependencies listed in the ``composer.json`` file:
-   ```bash
-   composer install
-   ```
-3. Duplicate the ``.env.example`` file and rename it to ``.env``:
-   ```bash
-   cp .env.example .env
-   ```
+Before beginning the installation, ensure you have the following software and services available or installed on your server:
 
-4. Generate a unique application key:
-   ```bash
-   php artisan key:generate
-   ```
-   
-5. Generate secrets for JSON Web Tokens (JWTs):
+- **Operating System**: Rocky Linux, RHEL, or a similar Linux distribution
+- **Web Server**: A web server capable of handling Laravel traffic:
+  - [Nginx](https://nginx.org/en/download.html)
+  - [Apache](https://httpd.apache.org/download.cgi)
+  - [FrankenPHP](https://frankenphp.dev/)
+- **Database**: A database server compatible with Laravel:
+  - [MariaDB](https://mariadb.org/download/)
+  - [MySQL](https://dev.mysql.com/downloads/)
+  - [Microsoft SQL Server](https://www.microsoft.com/en-ca/sql-server/sql-server-downloads)
+- **PHP**: Version 8.2 or higher
+  - [PHP Downloads](https://www.php.net/downloads)
+  - **Required PHP Extensions**:
+    - `php-gd` (for image processing)
+    - `php-bcmath` (for arbitrary precision mathematics)
+    - `php-mbstring` (for multibyte string processing)
+    - `php-openssl` (for encryption and secure data transmission)
+    - `php-mysqlnd` (for interacting with MySQL/MariaDB)
+    - `php-xml` (for XML processing)
+    - `php-zip` (for working with ZIP archives)
+    - `php-gmp` (for handling large integers)
+- **Git**: For cloning repositories
+  - [Git](https://git-scm.com/downloads)
+- **Node.js**: Version 20.x or higher (for compiling frontend assets)
+  - [Node.js](https://nodejs.org/en/download/)
+- **Package Manager**: One of the following JavaScript package managers:
+  - [NPM](https://github.com/npm/cli)
+  - [Yarn](https://yarnpkg.com/getting-started/install)
+  - [pnpm](https://pnpm.io/installation)
+- **Composer**: PHP dependency manager
+  - [Composer](https://getcomposer.org/download/)
+- **Supervisor**: To manage Laravel queues and Reverb server as background processes
+  - [Supervisor](http://supervisord.org/)
+
+---
+
+## 1. Clone and Configure the Laravel Project
+
+### Clone the Repository
+
+Clone the project repository:
+
+```bash
+git clone https://github.com/SameOldNick/SameOldWebsite.git sameoldwebsite
+```
+
+### Change to the Project Directory
+
+```bash
+cd sameoldwebsite
+```
+
+### Install Composer Packages
+
+```bash
+composer install
+```
+
+### Set Up Environment Configuration
+
+Copy the ``.env`` file from the example and generate an application key:
+
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+Generate secrets for JSON Web Tokens (JWTs):
+
 ```bash
 # Generates secret for authentication tokens:
 sed -i "s/^LITTLEJWT_KEY_PHRASE=.*/LITTLEJWT_KEY_PHRASE=$(php artisan littlejwt:phrase -d | sed -n '/.*/{n;p}')/" .env
@@ -38,56 +83,105 @@ sed -i "s/^LITTLEJWT_KEY_PHRASE=.*/LITTLEJWT_KEY_PHRASE=$(php artisan littlejwt:
 sed -i "s/^LITTLEJWT_KEY_PHRASE_REFRESH=.*/LITTLEJWT_KEY_PHRASE_REFRESH=$(php artisan littlejwt:phrase -d | sed -n '/.*/{n;p}')/" .env
 ```
 
-6. Update the database connection settings and any other configuration variables in the .env file according to your environment.
-   * Ensure the ``APP_URL`` variable is set to the app's URL. If set incorrectly, the admin panel won't work properly.
-   * Services like e-mail, CAPTCHA, OAuth, etc. won't function unless the configuration variables are set correctly.
-
-7. Run migrations to set up the database schema:
-   ```bash
-   php artisan migrate:fresh
-   ```
-   
-8. Populate the database by seeding it:
-
-   ```bash
-   # Required:
-   php artisan db:seed SetupSeeder
-   # Optional:
-   php artisan db:seed InitialSeeder
-   ```
-   
-9. Create a symbolic link to the storage directory:
-   ```bash
-   php artisan storage:link
-   ```
-10. Install all required NodeJS packages:
-   ```bash
-   # Using NPM:
-   npm install
-   # Using Yarn:
-   yarn install
-   ```
-11. Build the front-end assets for production:
-   ```bash
-   # Using NPM:
-   npm run build
-   # Using Yarn:
-   yarn run build
-   ```
-
-12.  Serve the web app:
+Edit the ``.env`` file to configure your environment variables:
 
 ```bash
-php artisan serve
+vi .env
 ```
 
-13. Open the web app in your web browser.
+## 2. Run Laravel Setup
 
-# Additional
+Run the Laravel setup command, which will call all ``setup:`` commands sequentially:
 
-If the initial seeder was used, the default username / password is `admin@sameoldnick.com` / `secret`.
-
-You can optimize the web app by caching files (production only):
 ```bash
-php artisan optimize
+php artisan setup
 ```
+
+Note: If you need to run individual setup commands, use the following order:
+
+```bash
+php artisan setup:database
+php artisan setup:initial
+php artisan setup:frontend
+```
+
+Add the ``-h`` option to any command to view its options.
+
+**Important:** During the ``setup:initial`` command, make sure to note the login credentials for your web application:
+
+```bash
+User details:
++----------+--------------------------------------+
+| Name     | Same Old User                        |
+| Email    | admin@sameoldnick.com                |
+| Password | <your password>                      |
++----------+--------------------------------------+
+```
+
+## 3. Configure Laravel Reverb (WebSocket Server)
+
+### Install and Set Up Reverb
+
+Run the following command to install and configure Reverb:
+
+```bash
+php artisan reverb:install
+```
+
+Start the Reverb server:
+
+```bash
+php artisan reverb:start
+```
+
+## 4. Configure Supervisor for Reverb
+
+To run the Reverb server in the background, create the following configuration file for Supervisor at ``/etc/supervisord.d/sameoldwebsite-reverb.ini``:
+
+```ini
+[program:sameoldwebsite-reverb]
+process_name=%(program_name)s_%(process_num)02d
+command=php /path/to/sameoldwebsite/artisan reverb:start --no-interaction
+autostart=true
+autorestart=true
+stopasgroup=true
+killasgroup=true
+user=nginx
+numprocs=1
+redirect_stderr=true
+stdout_logfile=/path/to/sameoldwebsite/reverb.log
+stopwaitsecs=3600
+```
+
+Restart Supervisor to apply the changes:
+
+```bash
+supervisorctl reload
+```
+
+Ensure the following environment variables in your ``.env`` file match your exposed URI for the Reverb server:
+
+```env
+REVERB_HOST="mywebsite.com"
+REVERB_PORT=443
+REVERB_SCHEME=https
+```
+
+You can also configure the bind address and port for the server:
+
+```env
+REVERB_SERVER_HOST=127.0.0.1
+REVERB_SERVER_PORT=9000
+```
+
+For more details, refer to the [Laravel Reverb Documentation](https://reverb.laravel.com/).
+
+## 5. Set Up Laravel Queues and Scheduler
+
+Follow the [Laravel Queues Documentation](https://laravel.com/docs/11.x/queues#running-the-queue-worker) to configure and run your queue worker.
+
+Set up the scheduler as outlined in the [Laravel Scheduling Documentation](https://laravel.com/docs/11.x/scheduling#running-the-scheduler).
+
+## Troubleshooting
+
+The [Troubleshooting documentation](./Troubleshooting) has some tips on fixing some issues you might encounter.
