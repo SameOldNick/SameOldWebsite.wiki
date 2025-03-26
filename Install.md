@@ -76,6 +76,8 @@ php artisan key:generate
 
 Generate secrets for JSON Web Tokens (JWTs):
 
+#### Linux
+
 ```bash
 # Generates secret for authentication tokens:
 sed -i "s/^LITTLEJWT_KEY_PHRASE=.*/LITTLEJWT_KEY_PHRASE=$(php artisan littlejwt:phrase -d | sed -n '/.*/{n;p}')/" .env
@@ -83,13 +85,20 @@ sed -i "s/^LITTLEJWT_KEY_PHRASE=.*/LITTLEJWT_KEY_PHRASE=$(php artisan littlejwt:
 sed -i "s/^LITTLEJWT_KEY_PHRASE_REFRESH=.*/LITTLEJWT_KEY_PHRASE_REFRESH=$(php artisan littlejwt:phrase -d | sed -n '/.*/{n;p}')/" .env
 ```
 
-Edit the ``.env`` file to configure your environment variables:
+#### Windows (PowerShell)
 
-```bash
-vi .env
+```bat
+# Generates secret for authentication tokens:
+$phrase = php artisan littlejwt:phrase -d | Select-Object -Skip 1
+(Get-Content .env) -replace "^LITTLEJWT_KEY_PHRASE=.*", "LITTLEJWT_KEY_PHRASE=$phrase" | Set-Content .env
+
+# Generates secret for refresh tokens:
+$phraseRefresh = php artisan littlejwt:phrase -d | Select-Object -Skip 1
+(Get-Content .env) -replace "^LITTLEJWT_KEY_PHRASE_REFRESH=.*", "LITTLEJWT_KEY_PHRASE_REFRESH=$phraseRefresh" | Set-Content .env
+
 ```
 
-The ``.env`` file will need to be configured with the database credentials:
+Edit the ``.env`` file to configure the database credentials:
 
 ```bash
 DB_CONNECTION=mysql
@@ -104,13 +113,13 @@ DB_PASSWORD=secret
 
 A symbolic link between the ``public/storage`` directory and the ``storage/app/public`` directory allows public access to stored files. 
 
-To create this symlink, use the following command:
+To create this symbolic link, use the following command:
 
 ```bash
 php artisan storage:link
 ```
 
-### Permissions
+### Permissions (Linux)
 
 Ensure the app can write to directories like ``storage`` and ``bootstrap/cache``:
 
