@@ -6,7 +6,6 @@ The following packages are used for the backend, managed via Composer:
 
 ### Main Packages (Required)
 - **[laravel/framework](https://laravel.com/)** – The Laravel PHP framework that powers the backend of this project.
-- **[biscolab/laravel-recaptcha](https://github.com/biscolab/laravel-recaptcha)** – A Laravel package for Google reCAPTCHA validation.
 - **[blade-ui-kit/blade-icons](https://github.com/blade-ui-kit/blade-icons)** – A package for using SVG icons in Blade templates.
 - **[google/analytics-data](https://packagist.org/packages/google/analytics-data)** – Google Analytics API for retrieving data.
 - **[guzzlehttp/guzzle](https://github.com/guzzle/guzzle)** – A PHP HTTP client for sending requests.
