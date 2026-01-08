@@ -15,3 +15,7 @@ Curious about where "Same Old Website" is headed? The [Roadmap](./Roadmap) outli
 ## ❓ Troubleshooting
 
 Running into a 404, build error, or environment issue? Check the [Troubleshooting](./Troubleshooting) page first. I've documented common pitfalls and their quick fixes to save you time.
+
+## 🎖️ Credits
+
+Same Old Website wouldn't be possible without the open-source community. Visit the [Credits](./Credits) page to see the libraries, frameworks, and individuals that make this site work.
