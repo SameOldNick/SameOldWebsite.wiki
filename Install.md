@@ -47,11 +47,28 @@ Before beginning the installation, ensure you have the following software and se
 
 ### Clone the Repository
 
-Clone the project repository:
+By default, cloning the repository will give you the latest "bleeding-edge" code from the main branch. If you prefer to use a stable, tagged release, use the instructions below.
+
+#### Standard Clone
 
 ```bash
 git clone https://github.com/SameOldNick/SameOldWebsite.git sameoldwebsite
 ```
+
+#### Clone a Specific Release
+
+To save bandwidth and ensure you are using a verified stable version (e.g., `v1.0.0`), use the `--branch` and `--depth 1` flags:
+
+```bash
+git clone --depth 1 --branch <version> https://github.com/SameOldNick/SameOldWebsite.git sameoldwebsite
+```
+
+ > Note: Replace `<version>` with the specific tag you wish to deploy. Using `--depth 1` creates a "shallow clone," which is faster and more storage-efficient as it does not download the entire git commit history.
+
+Which version should you choose?
+
+ * **Main Branch**: Best for contributors who want to see the latest experimental features or UI tweaks.
+ * **Tagged Releases (v1.0.0)**: Best for production environments or self-hosting on your Linux server to ensure stability.
 
 ### Change to the Project Directory
 
